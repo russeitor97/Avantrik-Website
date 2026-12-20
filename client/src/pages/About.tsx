@@ -26,7 +26,7 @@ const T = {
       },
       {
         title: "Calidad Primero",
-        body: "Procesos certificados ISO 9001 que aseguran una entrega consistente y de alto estándar.",
+        body: "Cuidamos la calidad de cada proyecto, desde la selección de equipos hasta la instalación en sitio.",
       },
       {
         title: "Enfoque B2B",
@@ -54,7 +54,7 @@ const T = {
       },
       {
         title: "Quality First",
-        body: "ISO 9001 certified processes that ensure consistent, high-standard delivery.",
+        body: "We focus on quality at every stage, from equipment selection to on-site installation.",
       },
       {
         title: "B2B Focus",

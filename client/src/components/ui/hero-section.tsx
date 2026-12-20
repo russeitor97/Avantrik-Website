@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
-import { ArrowRight, ShieldCheck, MapPin, Clock } from "lucide-react";
+import { ArrowRight, MapPin, Clock } from "lucide-react";
 import { TechBackdrop } from "@/components/ui/tech-backdrop";
 import { useHref, useLang } from "@/lib/i18n";
 
@@ -50,7 +50,6 @@ export function HeroSection({
   const t = T[lang];
 
   const trust = [
-    { icon: ShieldCheck, label: "ISO 9001" },
     { icon: Clock, label: t.years },
     { icon: MapPin, label: t.region },
   ];

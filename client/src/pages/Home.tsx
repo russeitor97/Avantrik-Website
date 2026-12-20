@@ -10,7 +10,7 @@ import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useHref, useLang, type PageKey } from "@/lib/i18n";
-import { Zap, Wind, Cpu, Activity, ArrowRight, CheckCircle, ShieldCheck, Clock, Globe2 } from "lucide-react";
+import { Zap, Wind, Cpu, Activity, ArrowRight, CheckCircle, Clock, Globe2 } from "lucide-react";
 
 const SERVICE_ICONS = { audits: Activity, hvac: Wind, electrical: Zap, geothermal: Cpu };
 
@@ -67,7 +67,6 @@ const T = {
     metrics: {
       years: "Años de experiencia",
       savings: "Ahorro energético promedio",
-      iso: "Sistema de gestión de calidad",
       binational: "Operación binacional",
       binationalValue: "MX · EE.UU.",
     },
@@ -129,7 +128,6 @@ const T = {
     metrics: {
       years: "Years of experience",
       savings: "Average energy savings",
-      iso: "Quality management system",
       binational: "Binational operation",
       binationalValue: "MX · USA",
     },
@@ -243,11 +241,10 @@ export default function Home() {
             title={t.whyTitle}
             className="mb-14"
           />
-          <Stagger className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+          <Stagger className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-10">
             {[
               { value: <StatCounter to={15} suffix="+" />, label: t.metrics.years, icon: Clock },
               { value: <StatCounter to={35} suffix="%" />, label: t.metrics.savings, icon: Activity },
-              { value: "ISO 9001", label: t.metrics.iso, icon: ShieldCheck },
               { value: t.metrics.binationalValue, label: t.metrics.binational, icon: Globe2 },
             ].map((m, i) => (
               <StaggerItem key={i}>
