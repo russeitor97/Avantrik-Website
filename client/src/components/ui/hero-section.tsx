@@ -2,12 +2,11 @@ import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, MapPin, Clock } from "lucide-react";
-import { TechBackdrop } from "@/components/ui/tech-backdrop";
 import { useHref, useLang } from "@/lib/i18n";
 
 interface HeroSectionProps {
-  /** Optional — kept for API compatibility; no longer rendered as a raster image. */
   image?: string;
+  mobileImage?: string;
   title: string;
   subtitle: string;
   ctaText?: string;
@@ -36,6 +35,8 @@ const T = {
 };
 
 export function HeroSection({
+  image,
+  mobileImage,
   title,
   subtitle,
   ctaText,
@@ -59,12 +60,19 @@ export function HeroSection({
 
   return (
     <section className="relative flex min-h-[88vh] items-center overflow-hidden bg-ink-gradient text-white">
-      <TechBackdrop />
-
-      {/* Floating decorative ring */}
-      <div className="pointer-events-none absolute -right-32 top-1/4 hidden lg:block">
-        <div className="animate-float-slow h-96 w-96 rounded-full border border-accent/20" />
-      </div>
+      {image && (
+        <picture className="pointer-events-none absolute inset-0">
+          {mobileImage && <source media="(max-width: 767px)" srcSet={mobileImage} />}
+          <img
+            src={image}
+            alt=""
+            fetchPriority="high"
+            className="h-full w-full object-cover object-[60%_78%] opacity-30 md:opacity-50"
+          />
+          <span className="absolute inset-0 bg-gradient-to-r from-ink/60 via-ink/30 to-transparent" />
+          <span className="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-ink/40" />
+        </picture>
+      )}
 
       <div className="container relative z-10 mx-auto px-4 pt-20">
         <motion.div
@@ -80,7 +88,7 @@ export function HeroSection({
             </p>
           </div>
 
-          <h1 className="font-heading font-bold text-white mb-6 leading-[1.05] text-[clamp(2.5rem,6vw,4.75rem)]">
+          <h1 className="font-heading font-bold text-white mb-6 text-balance leading-[1.05] text-[clamp(2.5rem,6vw,4.75rem)]">
             {title}
           </h1>
 

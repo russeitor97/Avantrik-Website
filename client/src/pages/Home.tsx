@@ -4,24 +4,26 @@ import { HeroSection } from "@/components/ui/hero-section";
 import { ServiceCard } from "@/components/ui/service-card";
 import { CalculatorHero } from "@/components/home/CalculatorHero";
 import { CatalogoInicio } from "@/components/home/CatalogoInicio";
+import { TrabajosInicio } from "@/components/home/TrabajosInicio";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StatCounter } from "@/components/ui/stat-counter";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
 import { useHref, useLang, type PageKey } from "@/lib/i18n";
-import { Zap, Wind, Cpu, Activity, ArrowRight, CheckCircle, Clock, Globe2 } from "lucide-react";
+import { Zap, Wind, Cpu, Activity, ArrowRight, Clock, Globe2, MapPin, DraftingCompass, Wrench, ClipboardCheck } from "lucide-react";
 
 const SERVICE_ICONS = { audits: Activity, hvac: Wind, electrical: Zap, geothermal: Cpu };
+const INTRO_ICONS = [DraftingCompass, Wrench, ClipboardCheck];
 
 const T = {
   es: {
     title: "Ingeniería, HVAC y Eficiencia Energética en Querétaro | Avantrik",
     description:
       "Empresa de ingeniería en Querétaro especializada en HVAC industrial, auditorías energéticas, BMS e ingeniería eléctrica para plantas y edificios. Servicio en Querétaro y el Bajío.",
-    heroTitle: "INGENIERÍA PARA EL FUTURO DE LA INDUSTRIA",
+    heroTitle: "HVAC industrial en Querétaro y el Bajío",
     heroSubtitle:
-      "Avantrik ofrece soluciones técnicas de alta precisión para infraestructura industrial, eficiencia energética y optimización de sistemas.",
+      "Diseñamos, instalamos y mantenemos sistemas de climatización, ventilación y bombeo para su planta.",
     heroCta: "Solicitar Auditoría",
     heroSecondaryCta: "Contáctanos",
     services: {
@@ -46,18 +48,13 @@ const T = {
           "Soluciones de calefacción y refrigeración sostenibles que aprovechan la energía térmica subterránea para una eficiencia a largo plazo.",
       },
     },
-    introEyebrow: "Ingeniería en Querétaro · HVAC y Eficiencia Energética",
-    introTitle: "Soluciones de Ingeniería, HVAC y Energía para la Industria",
+    introEyebrow: "Querétaro y el Bajío",
+    introTitle: "Ingeniería HVAC y eficiencia energética",
     introBody:
-      "Avantrik es una firma de ingeniería con base en Querétaro, dedicada a optimizar la infraestructura industrial y comercial en Querétaro y el Bajío. No solo reparamos sistemas; los re-ingeniamos para lograr la máxima eficiencia y fiabilidad.",
-    introBullets: [
-      "Reducción de Costos Operativos",
-      "Optimización de Sistemas",
-      "Eficiencia Energética",
-      "Ingeniería Aplicada",
-    ],
-    aboutCta: "Más Sobre Nosotros",
-    statLabel: "Ahorro Energético Promedio para Clientes",
+      "En AVANTRIK evaluamos en planta cómo operan sus sistemas de climatización, ventilación y bombeo para identificar pérdidas de energía y reducir costos.",
+    introBullets: ["Diseño", "Instalación", "Mantenimiento"],
+    introAlt: "Unidad paquete con ductos aislados sobre una base metálica",
+    aboutCta: "Más sobre nosotros",
     servicesEyebrow: "Nuestra Experiencia",
     servicesTitle: "Soluciones Especializadas de Ingeniería",
     servicesSubtitle:
@@ -80,9 +77,9 @@ const T = {
     title: "Engineering, Industrial HVAC & Energy Efficiency in Querétaro | Avantrik",
     description:
       "Engineering firm in Querétaro, Mexico specializing in industrial HVAC, energy audits, BMS and electrical engineering for plants and buildings. Serving Querétaro and the Bajío region.",
-    heroTitle: "ENGINEERING FOR THE FUTURE OF INDUSTRY",
+    heroTitle: "Industrial HVAC in Querétaro and the Bajío",
     heroSubtitle:
-      "Avantrik delivers high-precision technical solutions for industrial infrastructure, energy efficiency and systems optimization.",
+      "We design, install and maintain air conditioning, ventilation and pumping systems for your plant.",
     heroCta: "Request an Audit",
     heroSecondaryCta: "Contact Us",
     services: {
@@ -107,18 +104,13 @@ const T = {
           "Sustainable heating and cooling solutions that tap underground thermal energy for long-term efficiency.",
       },
     },
-    introEyebrow: "Engineering in Querétaro · HVAC and Energy Efficiency",
-    introTitle: "Engineering, HVAC and Energy Solutions for Industry",
+    introEyebrow: "Querétaro and the Bajío",
+    introTitle: "HVAC engineering and energy efficiency",
     introBody:
-      "Avantrik is an engineering firm based in Querétaro, Mexico, dedicated to optimizing industrial and commercial infrastructure across Querétaro and the Bajío region. We don't just repair systems — we re-engineer them for maximum efficiency and reliability.",
-    introBullets: [
-      "Lower Operating Costs",
-      "Systems Optimization",
-      "Energy Efficiency",
-      "Applied Engineering",
-    ],
+      "At AVANTRIK, we assess how your air conditioning, ventilation and pumping systems perform on site to pinpoint energy losses and reduce operating costs.",
+    introBullets: ["Design", "Installation", "Maintenance"],
+    introAlt: "Packaged HVAC unit with insulated ducts on a metal frame",
     aboutCta: "More About Us",
-    statLabel: "Average Energy Savings for Clients",
     servicesEyebrow: "Our Expertise",
     servicesTitle: "Specialized Engineering Solutions",
     servicesSubtitle:
@@ -156,6 +148,8 @@ export default function Home() {
       <Seo page="home" title={t.title} description={t.description} />
 
       <HeroSection
+        image="/inicio/01-azotea-chimeneas-extraccion.webp"
+        mobileImage="/inicio/azotea-movil.webp"
         title={t.heroTitle}
         subtitle={t.heroSubtitle}
         ctaText={t.heroCta}
@@ -164,47 +158,55 @@ export default function Home() {
         fade={false}
       />
 
+      <TrabajosInicio />
       <CatalogoInicio />
 
-      {/* Intro Section */}
-      <section className="py-20 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="flex flex-col md:flex-row gap-12 items-center">
-            <Reveal className="w-full md:w-1/2">
-              <h2 className="text-accent font-bold tracking-widest uppercase mb-2 text-sm">{t.introEyebrow}</h2>
-              <h3 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
-                {t.introTitle}
-              </h3>
-              <p className="text-muted-foreground text-lg leading-relaxed mb-6">
-                {t.introBody}
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
-                {t.introBullets.map((item) => (
-                  <div key={item} className="flex items-center gap-2">
-                    <CheckCircle className="w-5 h-5 text-accent" />
-                    <span className="font-medium text-foreground">{item}</span>
-                  </div>
-                ))}
-              </div>
-              <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-bold uppercase tracking-wide">
-                <Link href={href("about")}>{t.aboutCta}</Link>
-              </Button>
-            </Reveal>
-            <Reveal delay={0.15} className="w-full md:w-1/2">
-              <div className="relative h-[400px] bg-secondary/30 rounded-sm overflow-hidden border border-border">
-                <div className="absolute inset-0 bg-tech-grid opacity-70" />
-                <div className="absolute inset-0 bg-brand-glow" />
-                <div className="absolute inset-0 flex items-center justify-center">
-                    <div className="text-center p-8 bg-background/85 backdrop-blur-sm border border-border shadow-lg rounded-sm max-w-xs">
-                        <div className="text-5xl font-heading font-bold text-accent mb-2">
-                          <StatCounter to={35} suffix="%" />
-                        </div>
-                        <div className="text-sm font-medium text-muted-foreground uppercase tracking-wider">{t.statLabel}</div>
-                    </div>
-                </div>
-            </div>
-            </Reveal>
-          </div>
+      {/* Ingeniería en planta */}
+      <section className="relative overflow-hidden border-y border-white/10 bg-linear-to-br from-[#1d4062] via-primary to-ink text-white">
+        <div className="container mx-auto px-5 md:px-4">
+          <Reveal className="max-w-xl py-12 md:w-1/2 md:py-16 md:pr-5 xl:max-w-2xl xl:py-20">
+            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-accent">
+              <MapPin className="size-4" aria-hidden="true" />
+              {t.introEyebrow}
+            </p>
+            <h2 className="mt-4 text-balance font-heading text-3xl font-bold leading-[1.04] sm:text-4xl lg:text-5xl xl:text-6xl">
+              {t.introTitle}
+            </h2>
+            <p className="mt-5 max-w-lg leading-relaxed text-slate-200 xl:text-lg">
+              {t.introBody}
+            </p>
+            <ul className="my-8 flex max-w-lg justify-between divide-x divide-white/20">
+              {t.introBullets.map((label, i) => {
+                const Icon = INTRO_ICONS[i];
+                return (
+                  <li key={label} className="flex grow flex-col items-center gap-2 px-1 text-xs font-medium sm:text-sm lg:text-base">
+                    <Icon className="size-7 text-accent lg:size-8" strokeWidth={1.6} aria-hidden="true" />
+                    {label}
+                  </li>
+                );
+              })}
+            </ul>
+            <Button asChild size="lg" className="group h-12 rounded-sm bg-accent px-7 font-bold uppercase tracking-wide text-accent-foreground hover:bg-accent/90">
+              <Link href={href("about")}>
+                {t.aboutCta}
+                <ArrowRight className="ml-2 size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+              </Link>
+            </Button>
+          </Reveal>
+        </div>
+        <div className="relative aspect-[16/10] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-1/2 md:[clip-path:polygon(16%_0,100%_0,100%_100%,0_100%)]">
+          <img
+            src="/inicio/23-unidad-paquete-ductos.webp"
+            srcSet="/inicio/23-unidad-paquete-ductos.webp 720w, /inicio/unidad-paquete-ductos.webp 1600w"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            alt={t.introAlt}
+            width={1600}
+            height={1200}
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 size-full object-cover object-[54%_60%]"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-ink/40 via-transparent to-primary/20 md:bg-linear-to-r md:from-primary/45 md:to-ink/10" />
         </div>
       </section>
 

@@ -5,7 +5,6 @@ import { Button } from "@/components/ui/button";
 import { Slider } from "@/components/ui/slider";
 import { Calculator, ArrowRight, TrendingDown, Zap } from "lucide-react";
 import { Reveal } from "@/components/motion/Reveal";
-import { TechBackdrop } from "@/components/ui/tech-backdrop";
 import { useHref, useLang } from "@/lib/i18n";
 
 /** Los importes siguen en pesos: la operación y las tarifas CFE son mexicanas. */
@@ -82,8 +81,6 @@ export function CalculatorHero() {
 
   return (
     <section className="relative overflow-hidden bg-ink-gradient text-primary-foreground">
-      <TechBackdrop />
-
       <div className="container relative z-10 mx-auto grid items-center gap-12 px-4 py-20 md:py-28 lg:grid-cols-2">
         {/* Hook + CTA */}
         <Reveal>

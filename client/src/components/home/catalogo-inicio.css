@@ -1,0 +1,81 @@
+.catalogo-inicio {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(3rem, 5.5vw, 4rem);
+  background-image: radial-gradient(ellipse 68% 55% at 50% 58%, #1b3d5c, transparent);
+}
+
+.catalogo-inicio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(#91b9de12 1px, transparent 1px),
+    linear-gradient(to right, #91b9de12 1px, transparent 1px);
+  background-size: 40px 40px;
+  background-position: center;
+  mask-image: radial-gradient(ellipse 67% 46% at 50% 57%, black 40%, transparent);
+}
+
+.ductos-plano {
+  position: relative;
+  width: min(96%, 77rem);
+  margin: 1.25rem auto max(-3vw, -2.5rem);
+}
+
+/* Mantener el relieve de las piezas al integrar el fondo de la imagen en el plano. */
+.ductos-plano::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: url("/ductos/catalogo.webp") center / contain no-repeat;
+  transform: translate(0.6%, 3%);
+  filter: grayscale(1) contrast(2) invert(1) blur(clamp(3px, 0.65vw, 10px));
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+.ductos-plano img {
+  position: relative;
+  mix-blend-mode: lighten;
+  filter: contrast(1.15);
+}
+
+.ductos-guia {
+  position: absolute;
+  bottom: 89%;
+  transform: translateX(-50%);
+  display: flex;
+  min-height: 44px;
+  min-width: 44px;
+  gap: 0.25rem;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 0.5rem;
+  color: #d3e2ee;
+  font: 600 clamp(0.75rem, 1.65vw, 1.0625rem)/1.1 var(--font-heading);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color 160ms ease;
+}
+
+.ductos-guia:is(:hover, :focus-visible),
+.ductos-guia:is(:hover, :focus-visible) + svg {
+  color: hsl(var(--accent));
+}
+
+@media (width < 48rem) {
+  .ductos-plano {
+    width: 100%;
+    margin-block: 2.25rem 0.75rem;
+  }
+
+  .ductos-guia {
+    padding: 0;
+    gap: 0.125rem;
+    letter-spacing: 0;
+    font-size: clamp(0.75rem, 3.6vw, 0.9375rem);
+  }
+}
