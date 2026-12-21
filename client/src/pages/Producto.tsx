@@ -88,17 +88,30 @@ function Ficha({ slug }: { slug: string }) {
 
   return (
     <Layout>
+      {/* Las piezas se cotizan a medida. Sin precio ni reseñas públicas,
+          describimos la ficha y su navegación sin solicitar un resultado Product. */}
       <JsonLd
         data={{
           "@context": "https://schema.org",
-          "@type": "Product",
-          name: d.nombre,
+          "@type": "WebPage",
+          name: title,
+          inLanguage: lang === "en" ? "en" : "es-MX",
           description: d.descripcion,
           image: imagen,
           url,
-          material: e.material,
-          brand: { "@type": "Brand", name: "Avantrik" },
-          manufacturer: { "@type": "Organization", name: "Avantrik", url: SITE_URL },
+          publisher: { "@type": "Organization", name: "Avantrik", url: SITE_URL },
+          breadcrumb: {
+            "@type": "BreadcrumbList",
+            itemListElement: [
+              {
+                "@type": "ListItem",
+                position: 1,
+                name: t.productos,
+                item: `${SITE_URL}${PAGES.products[lang]}`,
+              },
+              { "@type": "ListItem", position: 2, name: d.nombre, item: url },
+            ],
+          },
         }}
       />
 
