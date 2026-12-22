@@ -9,9 +9,9 @@ import { SITE_URL, productPath, useLang } from "@/lib/i18n";
 
 const T = {
   es: {
-    title: "Productos: Ductos de Lámina Galvanizada a la Medida | Avantrik Querétaro",
+    title: "Ductos galvanizados a medida en Querétaro | Avantrik",
     description:
-      "Ductos rectangulares de lámina galvanizada y conexiones a la medida: tramo recto, codos, reducciones, tees, yees, plenums, tapas y cuellos. Calibres 18 a 26. Querétaro.",
+      "Cotiza ductos rectangulares de lámina galvanizada en Querétaro. Consulta medidas, calibres del 18 al 26 y modelos 3D de codos, reducciones y conexiones.",
     h1: "Productos",
     intro: "Ductos rectangulares de lámina galvanizada y sus conexiones, fabricados a la medida de cada proyecto.",
     specH2: "Especificaciones",
@@ -24,9 +24,9 @@ const T = {
     formH2: "Solicitar cotización",
   },
   en: {
-    title: "Products: Custom Galvanized Sheet Metal Duct | Avantrik Querétaro",
+    title: "Custom Galvanized Ductwork in Querétaro | Avantrik",
     description:
-      "Custom rectangular galvanized duct and fittings: straight duct, elbows, transitions, tees, wyes, plenums, end caps and connectors. 18 to 26 gauge. Querétaro, Mexico.",
+      "Request a quote for rectangular galvanized steel ductwork in Querétaro. Explore 18 to 26 gauge options and 3D models of elbows, reducers and fittings.",
     h1: "Products",
     intro: "Rectangular galvanized sheet metal duct and fittings, made to the size of each project.",
     specH2: "Specifications",

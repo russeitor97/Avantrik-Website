@@ -77,6 +77,7 @@ export function useSeo({
 
     if (description) meta("name", "description", description);
     if (robots) meta("name", "robots", robots);
+    else document.head.querySelector('meta[name="robots"][data-seo]')?.remove();
 
     for (const [key, content] of Object.entries(
       JSON.parse(ogKey) as Record<string, string>,

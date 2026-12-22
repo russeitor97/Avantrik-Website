@@ -18,9 +18,9 @@ const INTRO_ICONS = [DraftingCompass, Wrench, ClipboardCheck];
 
 const T = {
   es: {
-    title: "Ingeniería, HVAC y Eficiencia Energética en Querétaro | Avantrik",
+    title: "HVAC industrial en Querétaro y el Bajío | Avantrik",
     description:
-      "Empresa de ingeniería en Querétaro especializada en HVAC industrial, auditorías energéticas, BMS e ingeniería eléctrica para plantas y edificios. Servicio en Querétaro y el Bajío.",
+      "Ingeniería para plantas industriales en Querétaro y el Bajío. Diseñamos, instalamos y mantenemos sistemas de climatización, ventilación y bombeo.",
     heroTitle: "HVAC industrial en Querétaro y el Bajío",
     heroSubtitle:
       "Diseñamos, instalamos y mantenemos sistemas de climatización, ventilación y bombeo para su planta.",
@@ -74,9 +74,9 @@ const T = {
     ctaButton: "Iniciar un Proyecto",
   },
   en: {
-    title: "Engineering, Industrial HVAC & Energy Efficiency in Querétaro | Avantrik",
+    title: "Industrial HVAC in Querétaro and the Bajío | Avantrik",
     description:
-      "Engineering firm in Querétaro, Mexico specializing in industrial HVAC, energy audits, BMS and electrical engineering for plants and buildings. Serving Querétaro and the Bajío region.",
+      "Engineering for industrial plants in Querétaro and the Bajío. We design, install and maintain HVAC, ventilation and pumping systems.",
     heroTitle: "Industrial HVAC in Querétaro and the Bajío",
     heroSubtitle:
       "We design, install and maintain air conditioning, ventilation and pumping systems for your plant.",

@@ -4,9 +4,9 @@ import { useCopy, type Lang } from "@/lib/i18n";
 
 const T: Record<Lang, ServiceCopy> = {
   es: {
-    title: "HVAC Industrial en Querétaro para Plantas y Edificios | Avantrik",
+    title: "Instalación y mantenimiento HVAC en Querétaro | Avantrik",
     description:
-      "Sistemas HVAC industrial en Querétaro. Diseño, instalación y optimización de climatización industrial para plantas, procesos críticos y edificios de alto desempeño en Querétaro y el Bajío.",
+      "Instalación de unidades paquete, ductos y ventilación para plantas industriales en Querétaro y el Bajío. Solicita una visita técnica para cotizar tu proyecto.",
     heroTitle: "HVAC Industrial para Plantas y Edificios Industriales",
     heroSubtitle:
       "Diseño, instalación y optimización de sistemas HVAC industrial para plantas de manufactura y edificios industriales, enfocados en eficiencia energética, confiabilidad operativa y control térmico preciso.",
@@ -37,9 +37,9 @@ const T: Record<Lang, ServiceCopy> = {
     sidebarCta: "Consultar a un Ingeniero",
   },
   en: {
-    title: "Industrial HVAC in Querétaro for Plants and Buildings | Avantrik",
+    title: "HVAC Installation and Maintenance in Querétaro | Avantrik",
     description:
-      "Industrial HVAC systems in Querétaro, Mexico. Design, installation and optimization of industrial climate control for plants, critical processes and high-performance buildings across Querétaro and the Bajío region.",
+      "Packaged HVAC units, ductwork and ventilation for industrial facilities in Querétaro and the Bajío. Request a site visit and a project quote.",
     heroTitle: "Industrial HVAC for Manufacturing Plants and Buildings",
     heroSubtitle:
       "Design, installation and optimization of industrial HVAC systems for manufacturing plants and industrial buildings, focused on energy efficiency, operational reliability and precise thermal control.",
