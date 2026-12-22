@@ -23,10 +23,5 @@
 /service-page/agenda-tu-sesión-de-diagnóstico  /contact          301
 /services-6                                  /                   301
 
-# URLs basura de Wix (/blank, /blank-1, /blank-2, /blank-3, /diagnostico):
-# caen al fallback SPA y muestran la página 404 (noindex), por lo que Google
-# las desindexa. No se usa "410" porque Netlify no acepta esa sintaxis sin
-# destino (marcaba las reglas como inválidas).
-
-# SPA FALLBACK (obligatorio para React, va al final)
+# SPA de desarrollo. La compilación sustituye esta regla por rutas y 404.html.
 /*  /index.html  200

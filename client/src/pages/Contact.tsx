@@ -8,9 +8,6 @@ import { useCopy } from "@/lib/i18n";
 
 const T = {
   es: {
-    title: "Contacto | Avantrik Ingeniería Industrial en Querétaro",
-    description:
-      "Contacta a Avantrik para proyectos de ingeniería industrial, HVAC, auditorías energéticas, BMS y sistemas eléctricos en Querétaro. Atención especializada B2B.",
     h1: "Contacto",
     hero:
       "¿Listo para optimizar su instalación? Póngase en contacto con nuestro equipo de ingeniería para una consulta o cotización.",
@@ -28,9 +25,6 @@ const T = {
     sendMessage: "Enviar Mensaje",
   },
   en: {
-    title: "Contact | Avantrik Industrial Engineering in Querétaro",
-    description:
-      "Contact Avantrik for industrial engineering, HVAC, energy audit, BMS and electrical system projects in Querétaro, Mexico. Specialized B2B service.",
     h1: "Contact",
     hero:
       "Ready to optimize your facility? Get in touch with our engineering team for a consultation or quote.",
@@ -54,7 +48,7 @@ export default function Contact() {
 
   return (
     <Layout>
-      <Seo page="contact" title={t.title} description={t.description} />
+      <Seo page="contact" />
 
       <div className="relative flex min-h-[38vh] items-center overflow-hidden bg-ink-gradient py-16">
         <TechBackdrop />

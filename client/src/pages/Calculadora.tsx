@@ -73,9 +73,6 @@ const PLANT_CONDITIONS = [
 /* ═══════════════════ Textos ═══════════════════ */
 const T = {
   es: {
-    metaTitle: "Calculadora de Ahorro Energético HVAC en Querétaro | Avantrik",
-    metaDescription:
-      "Calcula cuánto puedes ahorrar en energía eléctrica con automatización de aire acondicionado, almacenamiento térmico y optimización de planta de agua helada.",
     heroBadge: "Herramienta gratuita",
     heroTitle: "Calculadora de Ahorro Energético HVAC",
     heroSubtitle:
@@ -208,9 +205,6 @@ const T = {
     },
   },
   en: {
-    metaTitle: "HVAC Energy Savings Calculator in Querétaro | Avantrik",
-    metaDescription:
-      "Estimate how much you can save on electricity through HVAC automation, thermal energy storage and chilled water plant optimization.",
     heroBadge: "Free tool",
     heroTitle: "HVAC Energy Savings Calculator",
     heroSubtitle:
@@ -1187,7 +1181,7 @@ export default function Calculadora() {
 
   return (
     <Layout>
-      <Seo page="calculator" title={t.metaTitle} description={t.metaDescription} />
+      <Seo page="calculator" />
 
       {/* Hero */}
       <section className="relative bg-ink-gradient text-primary-foreground py-20 overflow-hidden">

@@ -22,6 +22,7 @@ export interface HeadTags {
   alternates?: { hreflang: string; href: string }[];
   /** p. ej. "noindex, nofollow" para páginas privadas. */
   robots?: string;
+  schema?: object;
   /** Etiquetas og:* (atributo `property`). */
   openGraph?: Record<string, string>;
   /** Etiquetas twitter:* (atributo `name`, como las de index.html). */
@@ -62,11 +63,13 @@ export function useSeo({
   canonical,
   alternates,
   robots,
+  schema,
   openGraph,
   twitter,
 }: HeadTags) {
   // Las listas se serializan para que el efecto no se dispare en cada render
   // por recibir un array nuevo con el mismo contenido.
+  const json = JSON.stringify(schema);
   const altKey = JSON.stringify(alternates ?? []);
   const ogKey = JSON.stringify(openGraph ?? {});
   const twKey = JSON.stringify(twitter ?? {});
@@ -74,6 +77,18 @@ export function useSeo({
   useEffect(() => {
     document.documentElement.lang = lang;
     document.title = title;
+    document.head.querySelector("script[data-seo]")?.remove();
+    if (json) {
+      const script = document.createElement("script");
+      script.type = "application/ld+json";
+      script.dataset.seo = "";
+      script.textContent = json;
+      document.head.appendChild(script);
+    }
+    if (!canonical) {
+      document.head.querySelectorAll('meta[name="description"],meta[property^="og:"]:not([property="og:type"]),meta[name^="twitter:"]:not([name="twitter:card"]):not([name="twitter:site"])')
+        .forEach(el => el.remove());
+    }
 
     if (description) meta("name", "description", description);
     if (robots) meta("name", "robots", robots);
@@ -110,5 +125,5 @@ export function useSeo({
     for (const alt of JSON.parse(altKey) as NonNullable<HeadTags["alternates"]>) {
       addLink("alternate", alt.href, alt.hreflang);
     }
-  }, [lang, title, description, canonical, robots, altKey, ogKey, twKey]);
+  }, [lang, title, description, canonical, robots, json, altKey, ogKey, twKey]);
 }

@@ -17,8 +17,6 @@ import { Reveal } from "@/components/motion/Reveal";
 import { useHref, type PageKey } from "@/lib/i18n";
 
 export interface ServiceCopy {
-  title: string;
-  description: string;
   heroTitle: string;
   heroSubtitle: string;
   h2: string;
@@ -43,7 +41,7 @@ export function ServicePageTemplate({ page, copy, cardIcons }: Props) {
 
   return (
     <Layout>
-      <Seo page={page} title={copy.title} description={copy.description} />
+      <Seo page={page} />
 
       <div className="relative flex h-[52vh] min-h-[420px] items-center overflow-hidden bg-ink-gradient">
         <TechBackdrop />

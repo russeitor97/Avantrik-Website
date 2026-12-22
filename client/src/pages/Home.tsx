@@ -18,9 +18,6 @@ const INTRO_ICONS = [DraftingCompass, Wrench, ClipboardCheck];
 
 const T = {
   es: {
-    title: "HVAC industrial en Querétaro y el Bajío | Avantrik",
-    description:
-      "Ingeniería para plantas industriales en Querétaro y el Bajío. Diseñamos, instalamos y mantenemos sistemas de climatización, ventilación y bombeo.",
     heroTitle: "HVAC industrial en Querétaro y el Bajío",
     heroSubtitle:
       "Diseñamos, instalamos y mantenemos sistemas de climatización, ventilación y bombeo para su planta.",
@@ -74,9 +71,6 @@ const T = {
     ctaButton: "Iniciar un Proyecto",
   },
   en: {
-    title: "Industrial HVAC in Querétaro and the Bajío | Avantrik",
-    description:
-      "Engineering for industrial plants in Querétaro and the Bajío. We design, install and maintain HVAC, ventilation and pumping systems.",
     heroTitle: "Industrial HVAC in Querétaro and the Bajío",
     heroSubtitle:
       "We design, install and maintain air conditioning, ventilation and pumping systems for your plant.",
@@ -145,7 +139,7 @@ export default function Home() {
 
   return (
     <Layout>
-      <Seo page="home" title={t.title} description={t.description} />
+      <Seo page="home" />
 
       <HeroSection
         image="/inicio/01-azotea-chimeneas-extraccion.webp"

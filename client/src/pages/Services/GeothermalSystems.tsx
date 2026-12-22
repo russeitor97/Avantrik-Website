@@ -4,9 +4,6 @@ import { useCopy, type Lang } from "@/lib/i18n";
 
 const T: Record<Lang, ServiceCopy> = {
   es: {
-    title: "Sistemas Geotérmicos Industriales en Querétaro | Avantrik",
-    description:
-      "Sistemas geotérmicos industriales en Querétaro. Soluciones de calefacción y refrigeración de alta eficiencia para plantas y edificios con reducción de costos y emisiones en Querétaro y el Bajío.",
     heroTitle: "Sistemas Geotérmicos Industriales",
     heroSubtitle:
       "Sistemas geotérmicos industriales para calefacción y refrigeración de edificios y plantas, enfocados en eficiencia energética, reducción de costos operativos y sostenibilidad a largo plazo.",
@@ -37,9 +34,6 @@ const T: Record<Lang, ServiceCopy> = {
     sidebarCta: "Solicitar Evaluación",
   },
   en: {
-    title: "Industrial Geothermal Systems in Querétaro | Avantrik",
-    description:
-      "Industrial geothermal systems in Querétaro, Mexico. High-efficiency heating and cooling solutions for plants and buildings that cut operating costs and emissions across Querétaro and the Bajío region.",
     heroTitle: "Industrial Geothermal Systems",
     heroSubtitle:
       "Industrial geothermal systems for heating and cooling buildings and plants, focused on energy efficiency, lower operating costs and long-term sustainability.",

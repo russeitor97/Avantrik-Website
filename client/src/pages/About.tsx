@@ -7,9 +7,6 @@ import { useCopy } from "@/lib/i18n";
 
 const T = {
   es: {
-    title: "Sobre Avantrik | Ingeniería Industrial y Energética en Querétaro",
-    description:
-      "Conoce Avantrik: empresa de ingeniería en Querétaro especializada en HVAC industrial, ingeniería eléctrica, BMS y eficiencia energética para industrias y edificios.",
     h1: "Sobre Avantrik",
     tagline: "Excelencia en Ingeniería desde 2005",
     missionEyebrow: "Nuestra Misión",
@@ -35,9 +32,6 @@ const T = {
     ],
   },
   en: {
-    title: "About Avantrik | Industrial & Energy Engineering in Querétaro",
-    description:
-      "Meet Avantrik: an engineering firm in Querétaro, Mexico specializing in industrial HVAC, electrical engineering, BMS and energy efficiency for industry and buildings.",
     h1: "About Avantrik",
     tagline: "Engineering Excellence since 2005",
     missionEyebrow: "Our Mission",
@@ -71,7 +65,7 @@ export default function About() {
 
   return (
     <Layout>
-      <Seo page="about" title={t.title} description={t.description} />
+      <Seo page="about" />
 
        <div className="relative flex h-[44vh] min-h-[340px] items-center overflow-hidden bg-ink-gradient">
         <TechBackdrop />

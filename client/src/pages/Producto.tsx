@@ -1,3 +1,4 @@
+import { publicHead } from "@/lib/publicHead";
 import { Suspense, lazy, useCallback, useState } from "react";
 import { Link, useParams } from "wouter";
 import { Image as ImageIcon, Loader2, Rotate3d } from "lucide-react";
@@ -5,10 +6,9 @@ import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { QuoteForm } from "@/components/ductos/QuoteForm";
 import { TarjetaProducto } from "@/components/productos/TarjetaProducto";
-import { JsonLd } from "@/components/productos/JsonLd";
 import { useSeo } from "@/lib/seo";
 import { ESPECIFICACION, PRODUCTOS, imagenDe, productoPorSlug } from "@/lib/productos";
-import { PAGES, SITE_URL, productPath, useLang } from "@/lib/i18n";
+import { PAGES, useLang } from "@/lib/i18n";
 import NotFound from "@/pages/not-found";
 
 const WHATSAPP_URL = "https://walink.co/e1h4ub";
@@ -26,7 +26,6 @@ const T = {
     otros: "Otros productos",
     formH2: "Solicitar cotización",
     formIntro: "Indique medidas y cantidad si ya las tiene. Si no, con la descripción del proyecto podemos empezar.",
-    suf: "Ducto galvanizado a la medida | Avantrik",
     ver3d: "Girar en 3D",
     verFoto: "Ver foto",
     cargando: "Cargando modelo 3D…",
@@ -41,7 +40,6 @@ const T = {
     otros: "Other products",
     formH2: "Request a quote",
     formIntro: "Include sizes and quantity if you have them. If not, a project description is enough to start.",
-    suf: "Custom galvanized duct | Avantrik",
     ver3d: "Rotate in 3D",
     verFoto: "View photo",
     cargando: "Loading 3D model…",
@@ -64,23 +62,7 @@ function Ficha({ slug }: { slug: string }) {
   const d = p[lang];
   const e = ESPECIFICACION[lang];
   const filas = [e.material, e.calibres, e.medidas, e.cierre, e.union, d.uso];
-  const url = `${SITE_URL}${productPath(slug, lang)}`;
-  const imagen = `${SITE_URL}${imagenDe(slug)}`;
-  const title = `${d.nombre} — ${t.suf}`;
-
-  useSeo({
-    lang: lang === "en" ? "en" : "es-MX",
-    title,
-    description: `${d.resumen} ${e.material}, ${lang === "en" ? "18 to 26 gauge" : "calibres 18 a 26"}.`,
-    canonical: url,
-    alternates: [
-      { hreflang: "es-MX", href: `${SITE_URL}${productPath(slug, "es")}` },
-      { hreflang: "en", href: `${SITE_URL}${productPath(slug, "en")}` },
-      { hreflang: "x-default", href: `${SITE_URL}${productPath(slug, "es")}` },
-    ],
-    openGraph: { "og:title": title, "og:description": d.resumen, "og:url": url, "og:image": imagen, "og:locale": lang === "en" ? "en_US" : "es_MX" },
-    twitter: { "twitter:title": title, "twitter:description": d.resumen },
-  });
+  useSeo(publicHead("products", lang, p));
 
   // Los 4 siguientes del catálogo (dando la vuelta al final)
   const i = PRODUCTOS.findIndex((x) => x.slug === slug);
@@ -88,33 +70,6 @@ function Ficha({ slug }: { slug: string }) {
 
   return (
     <Layout>
-      {/* Las piezas se cotizan a medida. Sin precio ni reseñas públicas,
-          describimos la ficha y su navegación sin solicitar un resultado Product. */}
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "WebPage",
-          name: title,
-          inLanguage: lang === "en" ? "en" : "es-MX",
-          description: d.descripcion,
-          image: imagen,
-          url,
-          publisher: { "@type": "Organization", name: "Avantrik", url: SITE_URL },
-          breadcrumb: {
-            "@type": "BreadcrumbList",
-            itemListElement: [
-              {
-                "@type": "ListItem",
-                position: 1,
-                name: t.productos,
-                item: `${SITE_URL}${PAGES.products[lang]}`,
-              },
-              { "@type": "ListItem", position: 2, name: d.nombre, item: url },
-            ],
-          },
-        }}
-      />
-
       <div className="bg-ink pb-5 pt-28 text-sm text-white/70">
         <nav className="container mx-auto px-4" aria-label="breadcrumb">
           <Link href={PAGES.products[lang]} className="hover:text-white">{t.productos}</Link>

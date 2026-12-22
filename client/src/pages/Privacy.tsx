@@ -22,8 +22,6 @@ interface Section {
 }
 
 interface Copy {
-  title: string;
-  description: string;
   h1: string;
   intro: string;
   updatedLabel: string;
@@ -33,9 +31,6 @@ interface Copy {
 
 const T: Record<"es" | "en", Copy> = {
   es: {
-    title: "Aviso de Privacidad | Avantrik",
-    description:
-      "Aviso de privacidad de Avantrik: qué datos personales recabamos a través del sitio, para qué los usamos y cómo ejercer tus derechos ARCO.",
     h1: "Aviso de Privacidad",
     intro: `${COMPANY} ("Avantrik") es responsable del tratamiento de los datos personales que nos proporcionas a través de este sitio web. Este aviso explica qué datos recabamos, para qué los usamos y cómo puedes controlarlos.`,
     updatedLabel: "Última actualización:",
@@ -114,9 +109,6 @@ const T: Record<"es" | "en", Copy> = {
     ],
   },
   en: {
-    title: "Privacy Notice | Avantrik",
-    description:
-      "Avantrik's privacy notice: what personal data we collect through the website, what we use it for, and how to exercise your data rights.",
     h1: "Privacy Notice",
     intro: `${COMPANY} ("Avantrik") is responsible for the personal data you provide through this website. This notice explains what data we collect, what we use it for, and how you can control it.`,
     updatedLabel: "Last updated:",
@@ -201,7 +193,7 @@ export default function Privacy() {
 
   return (
     <Layout>
-      <Seo page="privacy" title={t.title} description={t.description} />
+      <Seo page="privacy" />
 
       <div className="relative flex min-h-[32vh] items-center overflow-hidden bg-ink-gradient py-16">
         <TechBackdrop />

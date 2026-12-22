@@ -16,9 +16,6 @@ interface Audit {
 
 const T = {
   es: {
-    title: "Auditorías Energéticas Industriales en Querétaro | Avantrik",
-    description:
-      "Auditorías energéticas industriales en Querétaro. Diagnóstico, análisis y optimización del consumo energético para reducir costos eléctricos y mejorar la eficiencia en Querétaro y el Bajío.",
     heroTitle: "Auditorías Energéticas Industriales",
     heroSubtitle:
       "Auditorías energéticas industriales basadas en datos para identificar desperdicios, reducir costos eléctricos y optimizar el consumo energético en empresas.",
@@ -66,9 +63,6 @@ const T = {
     ],
   },
   en: {
-    title: "Industrial Energy Audits in Querétaro | Avantrik",
-    description:
-      "Industrial energy audits in Querétaro, Mexico. Diagnosis, analysis and optimization of energy consumption to cut electricity costs and improve efficiency across Querétaro and the Bajío region.",
     heroTitle: "Industrial Energy Audits",
     heroSubtitle:
       "Data-driven industrial energy audits that pinpoint waste, cut electricity costs and optimize energy consumption across your operation.",
@@ -123,7 +117,7 @@ export default function EnergyAudits() {
 
   return (
     <Layout>
-      <Seo page="audits" title={t.title} description={t.description} />
+      <Seo page="audits" />
 
       <div className="relative flex h-[52vh] min-h-[420px] items-center overflow-hidden bg-ink-gradient">
         <TechBackdrop />

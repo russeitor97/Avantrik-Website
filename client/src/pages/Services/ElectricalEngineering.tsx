@@ -4,9 +4,6 @@ import { useCopy, type Lang } from "@/lib/i18n";
 
 const T: Record<Lang, ServiceCopy> = {
   es: {
-    title: "Ingeniería Eléctrica Industrial en Querétaro | Avantrik",
-    description:
-      "Ingeniería eléctrica industrial en Querétaro. Diseño e instalación de sistemas de baja y media tensión, tableros eléctricos, auditorías de seguridad y eficiencia energética para empresas en Querétaro y el Bajío.",
     heroTitle: "Ingeniería Eléctrica Industrial para Empresas",
     heroSubtitle:
       "Proyectos de ingeniería eléctrica industrial para plantas y edificios, enfocados en seguridad eléctrica, eficiencia energética y operación confiable en baja y media tensión.",
@@ -37,9 +34,6 @@ const T: Record<Lang, ServiceCopy> = {
     sidebarCta: "Programar Inspección",
   },
   en: {
-    title: "Industrial Electrical Engineering in Querétaro | Avantrik",
-    description:
-      "Industrial electrical engineering in Querétaro, Mexico. Design and installation of low- and medium-voltage systems, switchboards, safety audits and energy efficiency for companies across Querétaro and the Bajío region.",
     heroTitle: "Industrial Electrical Engineering for Business",
     heroSubtitle:
       "Industrial electrical engineering projects for plants and buildings, focused on electrical safety, energy efficiency and reliable low- and medium-voltage operation.",

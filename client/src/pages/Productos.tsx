@@ -3,15 +3,11 @@ import { Layout } from "@/components/layout/Layout";
 import { Seo } from "@/components/Seo";
 import { QuoteForm } from "@/components/ductos/QuoteForm";
 import { TarjetaProducto } from "@/components/productos/TarjetaProducto";
-import { JsonLd } from "@/components/productos/JsonLd";
 import { CALIBRES, ESPECIFICACION, PRODUCTOS } from "@/lib/productos";
-import { SITE_URL, productPath, useLang } from "@/lib/i18n";
+import { useLang } from "@/lib/i18n";
 
 const T = {
   es: {
-    title: "Ductos galvanizados a medida en Querétaro | Avantrik",
-    description:
-      "Cotiza ductos rectangulares de lámina galvanizada en Querétaro. Consulta medidas, calibres del 18 al 26 y modelos 3D de codos, reducciones y conexiones.",
     h1: "Productos",
     intro: "Ductos rectangulares de lámina galvanizada y sus conexiones, fabricados a la medida de cada proyecto.",
     specH2: "Especificaciones",
@@ -24,9 +20,6 @@ const T = {
     formH2: "Solicitar cotización",
   },
   en: {
-    title: "Custom Galvanized Ductwork in Querétaro | Avantrik",
-    description:
-      "Request a quote for rectangular galvanized steel ductwork in Querétaro. Explore 18 to 26 gauge options and 3D models of elbows, reducers and fittings.",
     h1: "Products",
     intro: "Rectangular galvanized sheet metal duct and fittings, made to the size of each project.",
     specH2: "Specifications",
@@ -56,20 +49,7 @@ export default function Productos() {
 
   return (
     <Layout>
-      <Seo page="products" title={t.title} description={t.description} />
-      <JsonLd
-        data={{
-          "@context": "https://schema.org",
-          "@type": "ItemList",
-          name: t.h1,
-          itemListElement: PRODUCTOS.map((p, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: p[lang].nombre,
-            url: `${SITE_URL}${productPath(p.slug, lang)}`,
-          })),
-        }}
-      />
+      <Seo page="products" />
 
       <section className="bg-ink pb-12 pt-32 text-white">
         <div className="container mx-auto px-4">
